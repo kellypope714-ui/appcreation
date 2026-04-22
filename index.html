@@ -1,0 +1,1461 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App Creation</title>
+  <script src="/_sdk/element_sdk.js"></script>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Elsie&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
+  <style>
+  :root {
+            /* Colors */
+            --color-primary-pink: #FFB3D9;
+            --color-primary-pink-light: #FFDDF0;
+            --color-primary-pink-dark: #FF8FC7;
+            --color-secondary-lavender: #D4BFFF;
+            --color-secondary-lavender-light: #E8DDFF;
+            --color-secondary-lavender-dark: #B899FF;
+            --color-accent-mint: #B3F5E6;
+            --color-accent-mint-light: #D6FFF5;
+            --color-accent-mint-dark: #8EEBD8;
+            --color-accent-blue: #A8D8FF;
+            --color-accent-blue-light: #C9E7FF;
+            --color-accent-blue-dark: #7BC4FF;
+            --color-accent-peach: #FFD4B8;
+            --color-accent-peach-light: #FFE6D5;
+            --color-accent-peach-dark: #FFC29A;
+            --color-white: #FFFFFF;
+            --color-gray-50: #FAFAFA;
+            --color-gray-100: #F5F5F5;
+            --color-gray-200: #EEEEEE;
+            --color-gray-300: #E0E0E0;
+            --color-gray-400: #BDBDBD;
+            --color-gray-500: #9E9E9E;
+            --color-gray-600: #757575;
+            --color-gray-700: #616161;
+            --color-gray-800: #424242;
+            --color-gray-900: #212121;
+            
+            /* Gradients */
+            --gradient-pink-blue: linear-gradient(135deg, #FFB3D9 0%, #A8D8FF 100%);
+            --gradient-mint-blue: linear-gradient(135deg, #B3F5E6 0%, #A8D8FF 100%);
+            --gradient-lavender-pink: linear-gradient(135deg, #D4BFFF 0%, #FFB3D9 100%);
+            --gradient-peach-pink: linear-gradient(135deg, #FFD4B8 0%, #FFB3D9 100%);
+            --gradient-blue-lavender: linear-gradient(135deg, #A8D8FF 0%, #D4BFFF 100%);
+            
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 12px 24px rgba(0, 0, 0, 0.12);
+            --shadow-2xl: 0 24px 48px rgba(0, 0, 0, 0.15);
+            --shadow-pink: 0 8px 24px rgba(255, 179, 217, 0.3);
+            --shadow-lavender: 0 8px 24px rgba(212, 191, 255, 0.3);
+            --shadow-mint: 0 8px 24px rgba(179, 245, 230, 0.3);
+            
+            /* Glassmorphism */
+            --blur-sm: 8px;
+            --blur-md: 16px;
+            --blur-lg: 24px;
+            --blur-xl: 32px;
+            --glass-white: rgba(255, 255, 255, 0.7);
+            --glass-white-light: rgba(255, 255, 255, 0.5);
+            --glass-white-lighter: rgba(255, 255, 255, 0.3);
+            --glass-border: 1px solid rgba(255, 255, 255, 0.3);
+            --glass-border-strong: 1px solid rgba(255, 255, 255, 0.5);
+            }
+            
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cormorant Garamond', serif;
+      background: radial-gradient(at 20% 30%, rgba(255, 179, 217, 0.4) 0px, transparent 50%),
+                radial-gradient(at 80% 20%, rgba(212, 191, 255, 0.35) 0px, transparent 50%),
+                radial-gradient(at 40% 70%, rgba(179, 245, 230, 0.35) 0px, transparent 50%),
+                radial-gradient(at 90% 80%, rgba(168, 216, 255, 0.4) 0px, transparent 50%),
+                radial-gradient(at 10% 90%, rgba(255, 212, 184, 0.3) 0px, transparent 50%);
+      height: 100vh;
+      color: #424242;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      font-family: 'Elsie', serif;
+      font-size: 48px;
+      margin: 0 0 10px 0;
+      color: #616161;
+    }
+
+    h2 {
+      font-family: 'Elsie', serif;
+      font-size: 32px;
+      margin: 0 0 20px 0;
+      color: #616161;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border: var(--glass-border);
+      border-radius: 8px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+       box-shadow: var(--shadow-lg);
+    }
+
+    .btn-primary {
+      background: var(--gradient-peach-pink);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--gradient-mint-blue);
+      color: #ffffff;
+    }
+
+    .btn-tertiary {
+            background: var(--gradient-lavender-pink);
+      color: #ffffff;
+    }
+
+    .btn-danger {
+            background: var(--gradient-blue-lavender);
+      color: #ffffff;
+    }
+
+    .btn-small {
+      padding: 8px 16px;
+      font-size: 14px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 30px;
+    }
+
+    .job-card {
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .job-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #E8DDFF 0%, #D6FFF5 50%, #FFDDF0 100%);
+    }
+
+    .job-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.2);
+    }
+
+    .job-card h3 {
+      font-family: 'Elsie', serif;
+      font-size: 24px;
+      margin: 0 0 8px 0;
+      color: #424242;
+    }
+
+    .job-card .company {
+      font-size: 18px;
+      color: #616161;
+      margin-bottom: 16px;
+    }
+
+    .job-info {
+      margin: 16px 0;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .job-info div {
+      margin-bottom: 8px;
+    }
+
+    .job-info strong {
+      color: #424242;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-left: 8px;
+    }
+
+    .status-not-started {
+      background: #FFDDF0;
+      color: #424242;
+    }
+
+    .status-in-progress {
+      background: #D6FFF5;
+      color: #424242;
+    }
+
+    .status-completed {
+      background: #E8DDFF;
+      color: #424242;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 1000;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .modal.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background: var(--glass-white);
+  backdrop-filter: blur(var(--blur-xl));
+  -webkit-backdrop-filter: blur(var(--blur-xl));
+  border: var(--glass-border-strong);
+  border-radius: 16px;
+      padding: 32px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-height: 90%;
+      overflow-y: auto;
+    }
+
+    .modal-content h2 {
+      margin-top: 0;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #424242;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid rgba(212, 191, 255, 0.7);
+      border-radius: 8px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+         border: 1px solid rgba(212, 191, 255, 0.7);
+    }
+
+    .form-group textarea {
+      min-height: 100px;
+      resize: vertical;
+          border: 1px solid rgba(212, 191, 255, 0.7);
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      margin-top: 24px;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .workspace-header {
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .workspace-header h1 {
+    font-size: 48px;
+      margin-bottom: 8px;
+    }
+
+    .workspace-header .subtitle {
+      font-size: 36px;
+      color: #616161;
+      margin-bottom: 24px;
+    }
+
+    .company-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .workspace-section {
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .workspace-section h3 {
+      font-family: 'Elsie', serif;
+      font-size: 24px;
+      margin: 0 0 16px 0;
+      color: #424242;
+    }
+
+    .saved-content {
+      background: #f8f9fa;
+            border: 1px solid rgba(212, 191, 255, 0.7);
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 16px;
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #616161;
+    }
+
+    .empty-state h3 {
+      font-family: 'Elsie', serif;
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .link-button {
+      color: #4db8b8;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    .link-button:hover {
+      color: #3a9999;
+      text-decoration: underline;
+    }
+
+    .file-upload {
+      margin-top: 12px;
+    }
+
+    .file-info {
+      margin-top: 8px;
+      padding: 8px;
+      background: #FFDDF0;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .back-button {
+      margin-bottom: 20px;
+    }
+
+    .workspace-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+  </style>
+
+
+ </head>
+ <body><!-- Dashboard Page -->
+  <div id="dashboard-page" class="page active">
+   <div class="container">
+    <div class="header">
+     <div>
+      <h1>App Development Details</h1>
+      <p>Create Detailed Notes for Each App Development Project</p>
+     </div>
+     <div class="nav-buttons"><button class="btn btn-secondary" onclick="showArchive()">View Archive</button> <button class="btn btn-primary" onclick="openAddModal()">+ Add New App Project</button>
+     </div>
+    </div>
+    <div id="status-tracker" style="display: none; background: rgba(255, 255, 255, 0.25); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 16px; padding: 32px; margin-bottom: 32px; box-shadow: 0 8px 32px rgba(0,0,0,0.1);">
+     <h2 style="margin-top: 0; margin-bottom: 24px;">App Status Overview</h2>
+     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; margin-bottom: 24px;">
+      <div class="stat-card" style="background: linear-gradient(135deg, rgba(255, 221, 240, 0.7) 0%, rgba(255, 179, 217, 0.7) 100%); backdrop-filter: blur(5px); padding: 20px; border-radius: 12px; text-align: center; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+       <div style="font-size: 36px; font-weight: bold; color: #6e6e6e; font-family: 'Cormorant Garamond ', serif;" id="total-jobs">
+        0
+       </div>
+       <div style="font-size: 14px; color: #6e6e6e; margin-top: 8px;">
+        Total App Projects
+       </div>
+      </div>
+      <div class="stat-card" style="background: linear-gradient(135deg, rgba(232, 221, 255, 0.7) 0%, rgba(212, 191, 255, 0.7) 100%); backdrop-filter: blur(5px); padding: 20px; border-radius: 12px; text-align: center; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+       <div style="font-size: 36px; font-weight: bold; color: #6e6e6e; font-family: 'Cormorant Garamond ', serif;" id="in-progress-count">
+        0
+       </div>
+       <div style="font-size: 14px; color: #6e6e6e; margin-top: 8px;">
+        In Progress
+       </div>
+      </div>
+      <div class="stat-card" style="background: linear-gradient(135deg, rgba(214, 255, 245, 0.7) 0%, rgba(179, 245, 230, 0.7) 100%); backdrop-filter: blur(5px); padding: 20px; border-radius: 12px; text-align: center; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+       <div style="font-size: 36px; font-weight: bold; color: #6e6e6e; font-family: 'Cormorant Garamond ', serif;" id="completed-count">
+        0
+       </div>
+       <div style="font-size: 14px; color: #6e6e6e; margin-top: 8px;">
+        Completed
+       </div>
+      </div>
+     </div>
+     <div style="background: rgba(255, 255, 255, 0.4); backdrop-filter: blur(5px); border-radius: 12px; padding: 24px;">
+      <h3 style="font-family: 'Cormorant Garamond ', serif; margin-top: 0; margin-bottom: 16px;">App Stage Breakdown</h3>
+      <div id="stage-breakdown-container"></div>
+     </div>
+    </div>
+    <div id="jobs-grid" class="cards-grid"></div>
+    <div id="empty-state" class="empty-state">
+     <h3>No App Projects Yet</h3>
+     <p>Click "Add New App Project" to Start Tracking Your Apps</p>
+    </div>
+   </div>
+  </div><!-- Archive Page -->
+  <div id="archive-page" class="page">
+   <div class="container"><button class="btn btn-secondary back-button" onclick="showDashboard()">← Back to Dashboard</button>
+    <h1>Archived Apps</h1>
+    <div id="archive-grid" class="cards-grid"></div>
+    <div id="archive-empty" class="empty-state">
+     <h3>No Archived Apps</h3>
+     <p>Archived App Projects Will Appear Here</p>
+    </div>
+   </div>
+  </div><!-- Workspace Page -->
+  <div id="workspace-page" class="page">
+   <div class="container"><button class="btn btn-secondary back-button" onclick="showDashboard()">← Back to Dashboard</button>
+    <div class="workspace-header">
+     <h1 id="workspace-title"></h1>
+     <div class="subtitle" id="workspace-company"></div>
+     <div id="company-details-form" style="display: block;">
+      <div class="company-details">
+       <div class="form-group"><label for="ws-address">Theme</label> <input type="text" id="ws-address" placeholder="App Theme">
+       </div>
+       <div class="form-group"><label for="ws-phone">UI Kit Status</label> <input type="tel" id="ws-phone" placeholder="UI Kit Status">
+       </div>
+       <div class="form-group"><label for="ws-contact">Integration Type</label> <input type="text" id="ws-contact" placeholder="App Integration Type">
+       </div>
+       <div class="form-group"><label for="ws-email">Integrated Into</label> <input type="email" id="ws-email" placeholder="App Integrated Into...">
+       </div>
+      </div>
+      <div class="form-group"><label for="ws-notes">Description</label> <textarea id="ws-notes" placeholder="Description of App"></textarea>
+      </div><button class="btn btn-primary" onclick="saveCompanyDetails()">Save App Details</button>
+     </div>
+     <div id="company-details-saved" class="saved-content" style="display: none;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-bottom: 16px;">
+       <div id="saved-address-display"></div>
+       <div id="saved-phone-display"></div>
+       <div id="saved-contact-display"></div>
+       <div id="saved-email-display"></div>
+      </div>
+      <div id="saved-notes-display"></div>
+     </div>
+    </div>
+    <div class="workspace-section">
+     <h3>App Status</h3><select id="ws-status" style= "background: #ffffff; border: 1px solid rgba(255, 179, 217, 0.7);" onchange="updateWorkspaceStatus()"> <option value="applied">Currently Working On</option> <option value="under-review">Needs Integration</option> <option value="interviewing">Needs Revisions</option> <option value="waiting">Needs URL/APK/Installation</option> <option value="not-selected">Not Started</option> <option value="selected">Completed</option></select>
+    </div>
+    <div class="workspace-section">
+     <h3>Overall Requirements</h3><textarea id="ws-description" rows="5" cols="73" placeholder="Paste the Overall Requirements Here" style= "padding: 10px; margin: 10px; border: 1px solid rgba(255, 179, 217, 0.7);"></textarea> 
+<button class="btn btn-primary btn-small" onclick="saveSection('description')">Save</button>
+     <div id="saved-description" class="saved-content" style="display: block;"></div>
+    </div>
+    <div class="workspace-section">
+     <h3>Global Requirements</h3><textarea id="ws-questions" rows="5" cols="73" placeholder="Paste the Global Requirements Here" style= "padding: 10px; margin: 10px; border: 1px solid rgba(255, 179, 217, 0.7);"></textarea> <button class="btn btn-primary btn-small" onclick="saveSection('questions')">Save</button>
+     <div id="saved-questions" class="saved-content" style="display: none;"></div>
+    </div>
+    <div class="workspace-section">
+     <h3>Core App Architecture</h3><textarea id="ws-pitch" rows="5" cols="73" placeholder="Paste the Core App Architecture Here" style= "padding: 10px; margin: 10px; border: 1px solid rgba(255, 179, 217, 0.7);"></textarea> <button class="btn btn-primary btn-small" onclick="saveSection('pitch')">Save</button>
+     <div id="saved-pitch" class="saved-content" style="display: none;"></div>
+    </div>
+    <div class="workspace-section">
+     <h3>Homepage</h3><textarea id="ws-my-questions" rows="5" cols="73" placeholder="Paste the Homepage Details Here" style= "padding: 10px; margin: 10px; border: 1px solid rgba(255, 179, 217, 0.7);"></textarea> <button class="btn btn-primary btn-small" onclick="saveSection('my-questions')">Save</button>
+     <div id="saved-my-questions" class="saved-content" style="display: none;"></div>
+    </div>
+    <div class="workspace-section">
+     <h3>Pages or Dashboards</h3><textarea id="ws-resume-updates" rows="5" cols="73" placeholder="Paste the Pages or Dashboards Details Here" style= "padding: 10px; margin: 10px; border: 1px solid rgba(255, 179, 217, 0.7);"></textarea> <button class="btn btn-primary btn-small" onclick="saveSection('resume-updates')">Save</button>
+     <div id="saved-resume-updates" class="saved-content" style="display: none;"></div>
+    </div>
+    <div class="workspace-section">
+     <h3>AI Prompt for Coding Assistance</h3><textarea id="ws-cover-letter" rows="5" cols="73" placeholder="Write an AI Prompt if Coding Assistance is Needed" style= "padding: 10px; margin: 10px; border: 1px solid rgba(255, 179, 217, 0.7);"></textarea> <button class="btn btn-primary btn-small" onclick="saveSection('cover-letter')">Save</button>
+     <div id="saved-cover-letter" class="saved-content" style="display: none;"></div>
+    </div>
+    <div class="workspace-section">
+     <h3>Document Uploads</h3>
+   
+
+  <div class="form-group">
+    <label for="ws-current-resume">UI Kit (PDF)</label>
+    <input type="file" id="ws-current-resume" accept=".pdf"
+           class="file-upload" onchange="handleFileUpload('current-resume')">
+    <div id="current-resume-info" class="file-info" style="display: none;"></div>
+  </div>
+
+  <div class="form-group">
+    <label for="ws-updated-resume">Master Image Document (PDF)</label>
+    <input type="file" id="ws-updated-resume" accept=".pdf"
+           class="file-upload" onchange="handleFileUpload('updated-resume')">
+    <div id="updated-resume-info" class="file-info" style="display: none;"></div>
+  </div>
+
+  <div class="form-group">
+    <label for="ws-cover-letter-pdf">App Icon (Image)</label>
+    <input type="file" id="ws-cover-letter-pdf" accept="image/*"
+           class="file-upload" onchange="handleFileUpload('cover-letter-pdf')">
+    <div id="cover-letter-pdf-info" class="file-info" style="display: none;"></div>
+  </div>
+
+    </div>
+    <div class="workspace-actions"><button class="btn btn-primary" onclick="downloadWorkspacePDF()">Download as PDF</button> <button class="btn btn-secondary" onclick="editAllSections()">Edit All Sections</button> <button class="btn btn-danger" onclick="clearAllSections()">Clear All Sections</button>
+    </div>
+   </div>
+  </div><!-- Add/Edit Job Modal -->
+  <div id="job-modal" class="modal">
+   <div class="modal-content">
+    <h2 id="modal-title">Add New App Project</h2>
+    <form id="job-form" onsubmit="saveJob(event)">
+     <div class="form-group"><label for="job-title">App Title *</label> <input type="text" id="job-title" required>
+     </div>
+     <div class="form-group"><label for="company-name">Slogan *</label> <input type="text" id="company-name" required>
+     </div>
+     <div class="form-group"><label for="date-applied">Date Started *</label> <input type="date" id="date-applied" required>
+     </div>
+     <div class="form-group"><label for="status">App Status *</label> <select id="status" required> <option value="not-started">Not Started</option> <option value="in-progress">In Progress</option> <option value="completed">Completed</option> </select>
+     </div>
+     <div class="form-group"><label for="application-link">GitHub URL</label> <input type="url" id="application-link" placeholder="https://">
+     </div>
+        <div class="form-group"><label for="portal-link">Notes (Optional)</label> <input type="text" id="portal-link" placeholder="add any additional notes...">
+     </div>
+     <div class="form-actions"><button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button> <button type="submit" class="btn btn-primary">Save App</button>
+     </div>
+    </form>
+   </div>
+  </div>
+  <script>
+    let jobs = JSON.parse(localStorage.getItem('jobTrackerJobs')) || [];
+    let archivedJobs = JSON.parse(localStorage.getItem('jobTrackerArchived')) || [];
+    let workspaceData = JSON.parse(localStorage.getItem('jobTrackerWorkspace')) || {};
+    let currentEditId = null;
+    let currentWorkspaceId = null;
+
+    function saveToLocalStorage() {
+      localStorage.setItem('jobTrackerJobs', JSON.stringify(jobs));
+      localStorage.setItem('jobTrackerArchived', JSON.stringify(archivedJobs));
+      localStorage.setItem('jobTrackerWorkspace', JSON.stringify(workspaceData));
+    }
+
+    function openAddModal() {
+      currentEditId = null;
+      document.getElementById('modal-title').textContent = 'Add New App Project';
+      document.getElementById('job-form').reset();
+      document.getElementById('job-modal').classList.add('active');
+    }
+
+    function openEditModal(id) {
+      const job = jobs.find(j => j.id === id);
+      if (!job) return;
+
+      currentEditId = id;
+      document.getElementById('modal-title').textContent = 'Edit Job Application';
+      document.getElementById('job-title').value = job.title;
+      document.getElementById('company-name').value = job.company;
+      document.getElementById('date-applied').value = job.dateApplied;
+      document.getElementById('status').value = job.status;
+      document.getElementById('application-link').value = job.applicationLink;
+      document.getElementById('portal-link').value = job.portalLink || '';
+      document.getElementById('job-modal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('job-modal').classList.remove('active');
+      currentEditId = null;
+    }
+
+    function saveJob(event) {
+      event.preventDefault();
+
+      const jobData = {
+        id: currentEditId || Date.now().toString(),
+        title: document.getElementById('job-title').value,
+        company: document.getElementById('company-name').value,
+        dateApplied: document.getElementById('date-applied').value,
+        status: document.getElementById('status').value,
+        applicationLink: document.getElementById('application-link').value,
+        portalLink: document.getElementById('portal-link').value
+      };
+
+      if (currentEditId) {
+        const index = jobs.findIndex(j => j.id === currentEditId);
+        jobs[index] = jobData;
+      } else {
+        jobs.push(jobData);
+      }
+
+      saveToLocalStorage();
+      closeModal();
+      renderJobs();
+    }
+
+    function deleteJob(id) {
+      const card = document.querySelector(`[data-job-id="${id}"]`);
+      const confirmBtn = document.createElement('button');
+      confirmBtn.className = 'btn btn-danger btn-small';
+      confirmBtn.textContent = 'Confirm Delete?';
+      confirmBtn.onclick = () => {
+        jobs = jobs.filter(j => j.id !== id);
+        delete workspaceData[id];
+        saveToLocalStorage();
+        renderJobs();
+      };
+
+      const cancelBtn = document.createElement('button');
+      cancelBtn.className = 'btn btn-secondary btn-small';
+      cancelBtn.textContent = 'Cancel';
+      cancelBtn.onclick = () => renderJobs();
+
+      const actions = card.querySelector('.card-actions');
+      actions.innerHTML = '';
+      actions.appendChild(confirmBtn);
+      actions.appendChild(cancelBtn);
+    }
+
+    function archiveJob(id) {
+      const job = jobs.find(j => j.id === id);
+      if (!job) return;
+
+      jobs = jobs.filter(j => j.id !== id);
+      archivedJobs.push(job);
+      saveToLocalStorage();
+      renderJobs();
+    }
+
+    function restoreJob(id) {
+      const job = archivedJobs.find(j => j.id === id);
+      if (!job) return;
+
+      archivedJobs = archivedJobs.filter(j => j.id !== id);
+      jobs.push(job);
+      saveToLocalStorage();
+      renderArchive();
+    }
+
+    function deleteArchivedJob(id) {
+      const card = document.querySelector(`[data-archived-id="${id}"]`);
+      const confirmBtn = document.createElement('button');
+      confirmBtn.className = 'btn btn-danger btn-small';
+      confirmBtn.textContent = 'Confirm Delete?';
+      confirmBtn.onclick = () => {
+        archivedJobs = archivedJobs.filter(j => j.id !== id);
+        delete workspaceData[id];
+        saveToLocalStorage();
+        renderArchive();
+      };
+
+      const cancelBtn = document.createElement('button');
+      cancelBtn.className = 'btn btn-secondary btn-small';
+      cancelBtn.textContent = 'Cancel';
+      cancelBtn.onclick = () => renderArchive();
+
+      const actions = card.querySelector('.card-actions');
+      actions.innerHTML = '';
+      actions.appendChild(confirmBtn);
+      actions.appendChild(cancelBtn);
+    }
+
+    function getStatusClass(status) {
+      const statusMap = {
+        'not-started': 'status-not-started',
+        'in-progress': 'status-in-progress',
+        'completed': 'status-completed'
+      };
+      return statusMap[status] || 'status-not-started';
+    }
+
+    function getStatusText(status) {
+      const textMap = {
+        'not-started': 'Not Started',
+        'in-progress': 'In Progress',
+        'completed': 'Completed'
+      };
+      return textMap[status] || status;
+    }
+
+    function updateJobStatus(jobId, newStatus) {
+      if (!workspaceData[jobId]) {
+        workspaceData[jobId] = {};
+      }
+      workspaceData[jobId].workspaceStatus = newStatus;
+      saveToLocalStorage();
+      updateStatusTracker();
+      
+      const message = document.createElement('div');
+      message.textContent = '✓ Status updated';
+      message.style.cssText = 'position: fixed; top: 20px; right: 20px; background: #4db8b8; color: white; padding: 16px 24px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 2000;';
+      document.body.appendChild(message);
+      setTimeout(() => message.remove(), 2000);
+    }
+
+    function updateStatusTracker() {
+      const tracker = document.getElementById('status-tracker');
+      
+      // Only track active jobs, not archived
+      if (jobs.length === 0) {
+        tracker.style.display = 'none';
+        return;
+      }
+      
+      tracker.style.display = 'block';
+
+      // Count by application status (only active jobs)
+      const statusCounts = {
+        'not-started': 0,
+        'in-progress': 0,
+        'completed': 0
+      };
+      
+      jobs.forEach(job => {
+        statusCounts[job.status] = (statusCounts[job.status] || 0) + 1;
+      });
+      
+      // Group jobs by workspace stage (only active jobs)
+      const stageGroups = {
+        'applied': [],
+        'under-review': [],
+        'interviewing': [],
+        'waiting': [],
+        'not-selected': [],
+        'selected': []
+      };
+      
+      jobs.forEach(job => {
+        const data = workspaceData[job.id];
+        const stage = data?.workspaceStatus || 'applied';
+        stageGroups[stage].push(job);
+      });
+      
+      // Update display
+      document.getElementById('total-jobs').textContent = jobs.length;
+      document.getElementById('in-progress-count').textContent = statusCounts['in-progress'];
+      document.getElementById('completed-count').textContent = statusCounts['completed'];
+      
+      // Render stage breakdown with dropdowns
+      const container = document.getElementById('stage-breakdown-container');
+      const stageConfig = [
+        { key: 'applied', label: 'Currently Working On', color: '#8eebd8' },
+        { key: 'under-review', label: 'Needs Integration', color: '#b899ff' },
+        { key: 'interviewing', label: 'Needs Revisions', color: '#7bc4ff' },
+        { key: 'waiting', label: 'Needs URL/APK/Installation', color: '#ffc29a' },
+        { key: 'not-selected', label: 'Not Started', color: '#9e9e9e'},
+        { key: 'selected', label: 'Completed', color: '#ff8fc7' }
+      ];
+ 
+      container.innerHTML = stageConfig.map(stage => {
+        const jobsInStage = stageGroups[stage.key];
+        return `
+          <div style="margin-bottom: 20px;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+              <div style="width: 12px; height: 12px; border-radius: 50%; background: ${stage.color};"></div>
+              <div style="flex: 1;">
+                <div style="font-size: 12px; color: #666;">${stage.label}</div>
+                <div style="font-size: 20px; font-weight: bold; color: #2d2d2d;">${jobsInStage.length}</div>
+              </div>
+            </div>
+            ${jobsInStage.length > 0 ? `
+              <div style="margin-left: 24px; display: flex; flex-direction: column; gap: 8px;">
+                ${jobsInStage.map(job => `
+                  <div style="display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.5); padding: 8px 12px; border-radius: 8px;">
+                    <div style="flex: 1; font-size: 14px; color: #2d2d2d;">
+                      <strong>${job.title}</strong> - ${job.company}
+                    </div>
+                    <select 
+                      onchange="updateJobStatus('${job.id}', this.value)"
+                      style="padding: 4px 8px; border: 1px solid #ddd; border-radius: 4px; font-size: 12px; background: white; cursor: pointer;"
+                    >
+                      <option value="applied" ${stage.key === 'applied' ? 'selected' : ''}>Currently Working On</option>
+                      <option value="under-review" ${stage.key === 'under-review' ? 'selected' : ''}>Needs Integration</option>
+                      <option value="interviewing" ${stage.key === 'interviewing' ? 'selected' : ''}>Needs Revisions</option>
+                      <option value="waiting" ${stage.key === 'waiting' ? 'selected' : ''}>Needs URL/APK/Installation</option>
+                      <option value="not-selected" ${stage.key === 'not-selected' ? 'selected' : ''}>Not Started</option>
+                      <option value="selected" ${stage.key === 'selected' ? 'selected' : ''}>Completed</option>
+                    </select>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderJobs() {
+      const grid = document.getElementById('jobs-grid');
+      const emptyState = document.getElementById('empty-state');
+
+      if (jobs.length === 0) {
+        grid.style.display = 'none';
+        emptyState.style.display = 'block';
+        document.getElementById('status-tracker').style.display = 'none';
+        return;
+      }
+
+      grid.style.display = 'grid';
+      emptyState.style.display = 'none';
+      updateStatusTracker();
+
+      grid.innerHTML = jobs.map(job => `
+        <div class="job-card" data-job-id="${job.id}">
+          <h3>${job.title}</h3>
+          <div class="company">${job.company}</div>
+          <div class="job-info">
+            <div><strong>Date Started:</strong> ${new Date(job.dateApplied).toLocaleDateString()}</div>
+            <div><strong>Status:</strong> <span class="status-badge ${getStatusClass(job.status)}">${getStatusText(job.status)}</span></div>
+            <div><strong>GitHub URL:</strong> <a href="${job.applicationLink}" target="_blank" rel="noopener noreferrer" class="link-button">Open Link</a></div>
+            ${job.portalLink ? `<div><strong>Notes:</strong>${job.portalLink}</div>` : ''}
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-primary btn-small" onclick="openWorkspace('${job.id}')">Open</button>
+            <button class="btn btn-secondary btn-small" onclick="openEditModal('${job.id}')">Edit</button>
+            <button class="btn btn-tertiary btn-small" onclick="archiveJob('${job.id}')">Archive</button>
+            <button class="btn btn-danger btn-small" onclick="deleteJob('${job.id}')">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderArchive() {
+      const grid = document.getElementById('archive-grid');
+      const emptyState = document.getElementById('archive-empty');
+
+      if (archivedJobs.length === 0) {
+        grid.style.display = 'none';
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      grid.style.display = 'grid';
+      emptyState.style.display = 'none';
+
+      grid.innerHTML = archivedJobs.map(job => `
+        <div class="job-card" data-archived-id="${job.id}">
+          <h3>${job.title}</h3>
+          <div class="company">${job.company}</div>
+          <div class="job-info">
+            <div><strong>Date Started:</strong> ${new Date(job.dateApplied).toLocaleDateString()}</div>
+            <div><strong>Status:</strong> <span class="status-badge ${getStatusClass(job.status)}">${getStatusText(job.status)}</span></div>
+            <div><strong>GitHub URL:</strong> <a href="${job.applicationLink}" target="_blank" rel="noopener noreferrer" class="link-button">Open Link</a></div>
+            ${job.portalLink ? `<div><strong>Notes:</strong>${job.portalLink}</div>` : ''}
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-primary btn-small" onclick="openWorkspace('${job.id}')">Open</button>
+            <button class="btn btn-secondary btn-small" onclick="restoreJob('${job.id}')">Restore</button>
+            <button class="btn btn-danger btn-small" onclick="deleteArchivedJob('${job.id}')">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    
+    function showDashboard() {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('dashboard-page').classList.add('active');
+      renderJobs();
+    }
+
+    function showArchive() {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('archive-page').classList.add('active');
+      renderArchive();
+    }
+
+    function openWorkspace(id) {
+      currentWorkspaceId = id;
+      const job = jobs.find(j => j.id === id) || archivedJobs.find(j => j.id === id);
+      if (!job) return;
+
+      document.getElementById('workspace-title').textContent = job.title;
+      document.getElementById('workspace-company').textContent = job.company;
+
+      const data = workspaceData[id] || {};
+      
+      // Load company details
+      document.getElementById('ws-address').value = data.address || '';
+      document.getElementById('ws-phone').value = data.phone || '';
+      document.getElementById('ws-contact').value = data.contact || '';
+      document.getElementById('ws-email').value = data.email || '';
+      document.getElementById('ws-notes').value = data.notes || '';
+      document.getElementById('ws-status').value = data.workspaceStatus || 'applied';
+      
+      // Show form or saved content based on whether data exists
+      const hasCompanyDetails = data.address || data.phone || data.contact || data.email || data.notes;
+      if (hasCompanyDetails) {
+        document.getElementById('company-details-form').style.display = 'none';
+        document.getElementById('company-details-saved').style.display = 'block';
+        document.getElementById('saved-address-display').innerHTML = data.address ? `<strong>Theme:</strong> ${data.address}` : '';
+        document.getElementById('saved-phone-display').innerHTML = data.phone ? `<strong>UI Kit Status:</strong> ${data.phone}` : '';
+        document.getElementById('saved-contact-display').innerHTML = data.contact ? `<strong>Integration Type:</strong> ${data.contact}` : '';
+        document.getElementById('saved-email-display').innerHTML = data.email ? `<strong>Integrate Into:</strong> ${data.email}` : '';
+        document.getElementById('saved-notes-display').innerHTML = data.notes ? `<strong>Description:</strong><br>${data.notes}` : '';
+      } else {
+        document.getElementById('company-details-form').style.display = 'block';
+        document.getElementById('company-details-saved').style.display = 'none';
+      }
+
+      const sections = ['description', 'questions', 'pitch', 'my-questions', 'resume-updates', 'cover-letter'];
+      sections.forEach(section => {
+        const textarea = document.getElementById(`ws-${section}`);
+        const savedDiv = document.getElementById(`saved-${section}`);
+        
+        if (data[section]) {
+          textarea.style.display = 'none';
+          savedDiv.textContent = data[section];
+          savedDiv.style.display = 'block';
+        } else {
+          textarea.style.display = 'block';
+          textarea.value = '';
+          savedDiv.style.display = 'none';
+        }
+      });
+
+      FILE_KEYS.forEach(renderFileInfo);
+
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('workspace-page').classList.add('active');
+    }
+
+    function saveCompanyDetails() {
+      if (!currentWorkspaceId) return;
+
+      if (!workspaceData[currentWorkspaceId]) {
+        workspaceData[currentWorkspaceId] = {};
+      }
+
+      const address = document.getElementById('ws-address').value;
+      const phone = document.getElementById('ws-phone').value;
+      const contact = document.getElementById('ws-contact').value;
+      const email = document.getElementById('ws-email').value;
+      const notes = document.getElementById('ws-notes').value;
+
+      workspaceData[currentWorkspaceId].address = address;
+      workspaceData[currentWorkspaceId].phone = phone;
+      workspaceData[currentWorkspaceId].contact = contact;
+      workspaceData[currentWorkspaceId].email = email;
+      workspaceData[currentWorkspaceId].notes = notes;
+
+      saveToLocalStorage();
+      
+      // Hide form, show saved content
+      document.getElementById('company-details-form').style.display = 'none';
+      document.getElementById('company-details-saved').style.display = 'block';
+      
+      // Display saved content
+      document.getElementById('saved-address-display').innerHTML = address ? `<strong>Theme:</strong> ${address}` : '';
+      document.getElementById('saved-phone-display').innerHTML = phone ? `<strong>UI Kit Status:</strong> ${phone}` : '';
+      document.getElementById('saved-contact-display').innerHTML = contact ? `<strong>Integration Type:</strong> ${contact}` : '';
+      document.getElementById('saved-email-display').innerHTML = email ? `<strong>Integrated Into:</strong> ${email}` : '';
+      document.getElementById('saved-notes-display').innerHTML = notes ? `<strong>Description:</strong><br>${notes}` : '';
+      
+      const message = document.createElement('div');
+      message.textContent = '✓ Company details saved';
+      message.style.cssText = 'position: fixed; top: 20px; right: 20px; background: #4db8b8; color: white; padding: 16px 24px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 2000;';
+      document.body.appendChild(message);
+      setTimeout(() => message.remove(), 2000);
+    }
+
+    function updateWorkspaceStatus() {
+      if (!currentWorkspaceId) return;
+
+      if (!workspaceData[currentWorkspaceId]) {
+        workspaceData[currentWorkspaceId] = {};
+      }
+
+      workspaceData[currentWorkspaceId].workspaceStatus = document.getElementById('ws-status').value;
+      saveToLocalStorage();
+      
+      // Update the tracker if we're viewing from an active job
+      updateStatusTracker();
+      
+      const message = document.createElement('div');
+      message.textContent = '✓ Status updated';
+      message.style.cssText = 'position: fixed; top: 20px; right: 20px; background: #4db8b8; color: white; padding: 16px 24px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 2000;';
+      document.body.appendChild(message);
+      setTimeout(() => message.remove(), 2000);
+    }
+
+    function saveSection(section) {
+      if (!currentWorkspaceId) return;
+
+      const textarea = document.getElementById(`ws-${section}`);
+      const savedDiv = document.getElementById(`saved-${section}`);
+      const content = textarea.value.trim();
+
+      if (!content) return;
+
+      if (!workspaceData[currentWorkspaceId]) {
+        workspaceData[currentWorkspaceId] = {};
+      }
+
+      workspaceData[currentWorkspaceId][section] = content;
+      saveToLocalStorage();
+
+      textarea.style.display = 'none';
+      savedDiv.textContent = content;
+      savedDiv.style.display = 'block';
+    }
+
+    function editAllSections() {
+      // Show company details form
+      document.getElementById('company-details-form').style.display = 'block';
+      document.getElementById('company-details-saved').style.display = 'none';
+      
+      // Make all content sections editable
+      const sections = ['description', 'questions', 'pitch', 'my-questions', 'resume-updates', 'cover-letter'];
+      sections.forEach(section => {
+        const textarea = document.getElementById(`ws-${section}`);
+        const savedDiv = document.getElementById(`saved-${section}`);
+        
+        textarea.value = savedDiv.textContent || '';
+        textarea.style.display = 'block';
+        savedDiv.style.display = 'none';
+      });
+      
+      const message = document.createElement('div');
+      message.textContent = '✓ All sections now editable';
+      message.style.cssText = 'position: fixed; top: 20px; right: 20px; background: #4db8b8; color: white; padding: 16px 24px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 2000;';
+      document.body.appendChild(message);
+      setTimeout(() => message.remove(), 2000);
+    }
+
+    function clearAllSections() {
+      const overlay = document.createElement('div');
+      overlay.style.cssText = 'position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); z-index: 2000; display: flex; align-items: center; justify-content: center;';
+      
+      const dialog = document.createElement('div');
+      dialog.style.cssText = 'background: white; padding: 32px; border-radius: 16px; max-width: 400px; text-align: center;';
+      dialog.innerHTML = `
+        <h3 style="font-family: 'Cormorant Garamond ', serif; margin-top: 0;">Clear All Sections?</h3>
+        <p>This will clear all saved content in this workspace. This action cannot be undone.</p>
+        <div style="display: flex; gap: 12px; justify-content: center; margin-top: 24px;">
+          <button class="btn btn-secondary" onclick="this.closest('[style*=fixed]').remove()">Cancel</button>
+          <button class="btn btn-danger" onclick="confirmClearAll()">Clear All</button>
+        </div>
+      `;
+      
+      overlay.appendChild(dialog);
+      document.body.appendChild(overlay);
+    }
+
+    function confirmClearAll() {
+      const sections = ['description', 'questions', 'pitch', 'my-questions', 'resume-updates', 'cover-letter'];
+      sections.forEach(section => {
+        const textarea = document.getElementById(`ws-${section}`);
+        const savedDiv = document.getElementById(`saved-${section}`);
+        
+        textarea.value = '';
+        textarea.style.display = 'block';
+        savedDiv.style.display = 'none';
+        
+        if (workspaceData[currentWorkspaceId]) {
+          delete workspaceData[currentWorkspaceId][section];
+        }
+      });
+
+      // Clear company details
+      document.getElementById('ws-address').value = '';
+      document.getElementById('ws-phone').value = '';
+      document.getElementById('ws-contact').value = '';
+      document.getElementById('ws-email').value = '';
+      document.getElementById('ws-notes').value = '';
+      
+      // Reset status
+      document.getElementById('ws-status').value = 'applied';
+      
+      FILE_KEYS.forEach(type => {
+        const input = document.getElementById(`ws-${type}`);
+        const info = document.getElementById(`${type}-info`);
+        input.value = '';
+        info.style.display = 'none';
+
+        const storageKey = `${currentWorkspaceId}-${type}`;
+        localStorage.removeItem(storageKey);
+        localStorage.removeItem(storageKey + '-name');
+      });
+      
+      // Clear all workspace data for this job
+      if (workspaceData[currentWorkspaceId]) {
+        delete workspaceData[currentWorkspaceId].address;
+        delete workspaceData[currentWorkspaceId].phone;
+        delete workspaceData[currentWorkspaceId].contact;
+        delete workspaceData[currentWorkspaceId].email;
+        delete workspaceData[currentWorkspaceId].notes;
+        delete workspaceData[currentWorkspaceId].workspaceStatus;
+      }
+
+      saveToLocalStorage();
+      document.querySelector('[style*=fixed]').remove();
+      
+      const message = document.createElement('div');
+      message.textContent = '✓ All workspace data cleared';
+      message.style.cssText = 'position: fixed; top: 20px; right: 20px; background: #4db8b8; color: white; padding: 16px 24px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 2000;';
+      document.body.appendChild(message);
+      setTimeout(() => message.remove(), 2000);
+    }
+
+    function downloadWorkspacePDF() {
+      if (!currentWorkspaceId) return;
+      
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      
+      const job = jobs.find(j => j.id === currentWorkspaceId) || archivedJobs.find(j => j.id === currentWorkspaceId);
+      const data = workspaceData[currentWorkspaceId] || {};
+      
+      let yPos = 20;
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const margin = 20;
+      const maxWidth = pageWidth - (margin * 2);
+      
+      // Title
+      doc.setFontSize(24);
+      doc.setTextColor(244, 194, 194);
+      doc.text(job.title, margin, yPos);
+      yPos += 10;
+      
+      // Company
+      doc.setFontSize(16);
+      doc.setTextColor(102, 102, 102);
+      doc.text(job.company, margin, yPos);
+      yPos += 15;
+      
+      // Company Details
+      if (data.address || data.phone || data.contact || data.email) {
+        doc.setFontSize(14);
+        doc.setTextColor(77, 184, 184);
+        doc.text('Company Details', margin, yPos);
+        yPos += 8;
+        
+        doc.setFontSize(10);
+        doc.setTextColor(45, 45, 45);
+        if (data.address) {
+          doc.text(`Address: ${data.address}`, margin, yPos);
+          yPos += 6;
+        }
+        if (data.phone) {
+          doc.text(`Phone: ${data.phone}`, margin, yPos);
+          yPos += 6;
+        }
+        if (data.contact) {
+          doc.text(`Contact: ${data.contact}`, margin, yPos);
+          yPos += 6;
+        }
+        if (data.email) {
+          doc.text(`Email: ${data.email}`, margin, yPos);
+          yPos += 6;
+        }
+        if (data.notes) {
+          doc.text('Notes:', margin, yPos);
+          yPos += 6;
+          const notesLines = doc.splitTextToSize(data.notes, maxWidth);
+          doc.text(notesLines, margin, yPos);
+          yPos += (notesLines.length * 6) + 5;
+        }
+        yPos += 5;
+      }
+      
+      // Application Status
+      if (data.workspaceStatus) {
+        doc.setFontSize(14);
+        doc.setTextColor(155, 89, 182);
+        doc.text('Application Status', margin, yPos);
+        yPos += 8;
+        
+        doc.setFontSize(10);
+        doc.setTextColor(45, 45, 45);
+        const statusMap = {
+          'applied': 'Applied',
+          'under-review': 'Under Review',
+          'interviewing': 'Interviewing',
+          'waiting': 'Waiting Interview Response',
+          'not-selected': 'Not Selected',
+          'selected': 'Selected'
+        };
+        doc.text(statusMap[data.workspaceStatus] || data.workspaceStatus, margin, yPos);
+        yPos += 10;
+      }
+      
+      // Helper function to add sections
+      function addSection(title, content, color) {
+        if (!content) return;
+        
+        if (yPos > 250) {
+          doc.addPage();
+          yPos = 20;
+        }
+        
+        doc.setFontSize(14);
+        doc.setTextColor(color[0], color[1], color[2]);
+        doc.text(title, margin, yPos);
+        yPos += 8;
+        
+        doc.setFontSize(10);
+        doc.setTextColor(45, 45, 45);
+        const lines = doc.splitTextToSize(content, maxWidth);
+        doc.text(lines, margin, yPos);
+        yPos += (lines.length * 6) + 8;
+      }
+      
+      // Add all sections
+      addSection('Job Description', data.description, [244, 194, 194]);
+      addSection('Interview Questions & Answers', data.questions, [77, 184, 184]);
+      addSection('Elevator Pitch', data.pitch, [155, 89, 182]);
+      addSection('Questions to Ask', data['my-questions'], [244, 194, 194]);
+      addSection('Resume Updates Needed', data['resume-updates'], [77, 184, 184]);
+      addSection('Cover Letter', data['cover-letter'], [155, 89, 182]);
+      
+      // File uploads
+      const fileKeys = ['current-resume', 'updated-resume', 'cover-letter-pdf'];
+
+      fileKeys.forEach(key => {
+        const storageKey = `${currentWorkspaceId}-${key}`;
+        const name = localStorage.getItem(storageKey + '-name');
+
+        if (name) {
+          if (yPos > 250) {
+            doc.addPage();
+            yPos = 20;
+          }
+
+          doc.setFontSize(10);
+          doc.setTextColor(45, 45, 45);
+          doc.text(`${name}`, margin, yPos);
+          yPos += 6;
+        }
+      });
+
+      // Save the PDF
+      const fileName = `${job.title.replace(/[^a-z0-9]/gi, '_')}_${job.company.replace(/[^a-z0-9]/gi, '_')}.pdf`;
+      doc.save(fileName);
+      
+      const message = document.createElement('div');
+      message.textContent = '✓ PDF downloaded successfully';
+      message.style.cssText = 'position: fixed; top: 20px; right: 20px; background: #4db8b8; color: white; padding: 16px 24px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 2000;';
+      document.body.appendChild(message);
+      setTimeout(() => message.remove(), 2000);
+    }
+    
+    const FILE_KEYS = ['current-resume', 'updated-resume', 'cover-letter-pdf'];
+
+    function fileToBase64(file, callback) {
+      const reader = new FileReader();
+      reader.onload = () => callback(reader.result);
+      reader.readAsDataURL(file);
+    }
+
+    function handleFileUpload(key) {
+      if (!currentWorkspaceId) return;
+
+      const input = document.getElementById('ws-' + key);
+      const file = input.files[0];
+      if (!file) return;
+
+      fileToBase64(file, (base64) => {
+        const storageKey = `${currentWorkspaceId}-${key}`;
+        localStorage.setItem(storageKey, base64);
+        localStorage.setItem(storageKey + '-name', file.name);
+        renderFileInfo(key);
+      });
+    }
+
+    function renderFileInfo(key) {
+      if (!currentWorkspaceId) return;
+
+      const container = document.getElementById(key + '-info');
+      const storageKey = `${currentWorkspaceId}-${key}`;
+      const base64 = localStorage.getItem(storageKey);
+      const name = localStorage.getItem(storageKey + '-name');
+
+      if (!container) return;
+
+      container.innerHTML = '';
+      if (!base64) {
+        container.style.display = 'none';
+        return;
+      }
+
+      container.style.display = 'block';
+
+      // Image (App Icon)
+if (base64.includes('image')) {
+  const img = document.createElement('img');
+  img.src = base64;
+  img.style.cssText = `
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-top: 10px;
+  `;
+  container.appendChild(img);
+  return;
+}
+
+      // PDF (UI Kit / Master Images)
+      if (base64.includes('application/pdf')) {
+        const btn = document.createElement('button');
+        btn.textContent = name || 'Open PDF';
+        btn.style.cssText = `
+          padding: 6px 10px;
+          background: #4db8b8;
+          color: white;
+          border: none;
+          border-radius: 4px;
+          cursor: pointer;
+          font-size: 12px;
+        `;
+
+        // 🔧 CHANGED: use Blob + object URL instead of opening the raw data URL
+        btn.onclick = () => {
+          try {
+            const parts = base64.split(',');
+            const byteString = atob(parts[1]);
+            const len = byteString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+              bytes[i] = byteString.charCodeAt(i);
+            }
+            const blob = new Blob([bytes], { type: 'application/pdf' });
+            const url = URL.createObjectURL(blob);
+            window.open(url, '_blank');
+          } catch (e) {
+            console.error('Error opening PDF from Base64:', e);
+            window.open(base64, '_blank'); // fallback
+          }
+        };
+
+        container.appendChild(btn);
+        return;
+      }
+
+      container.textContent = name || 'File saved';
+    }
+
+    renderJobs();
+  </script>
+
+  <script>
+  (function(){
+    function c(){
+      var b=a.contentDocument||a.contentWindow.document;
+      if(b){
+        var d=b.createElement('script');
+        d.innerHTML="window.__CF$cv$params={r:'99c22f4b8701764a',t:'MTc2Mjc0MjQyMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+        b.getElementsByTagName('head')[0].appendChild(d)
+      }
+    }
+    if(document.body){
+      var a=document.createElement('iframe');
+      a.height=1;
+      a.width=1;
+      a.style.position='absolute';
+      a.style.top=0;
+      a.style.left=0;
+      a.style.border='none';
+      a.style.visibility='hidden';
+      document.body.appendChild(a);
+      if('loading'!==document.readyState)c();
+      else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);
+      else{
+        var e=document.onreadystatechange||function(){};
+        document.onreadystatechange=function(b){
+          e(b);
+          'loading'!==document.readyState&&(document.onreadystatechange=e,c())
+        }
+      }
+    }
+  })();
+  </script>
+</body>
+</html>
